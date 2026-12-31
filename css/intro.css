@@ -1,0 +1,85 @@
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 30;
+  pointer-events: auto;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.75), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(255, 184, 214, 0.55), transparent 50%),
+    linear-gradient(160deg, #fff4f8 0%, #ffdbe9 55%, #ffc7df 100%);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.intro-screen.is-leaving {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.intro-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  max-width: 520px;
+  width: 100%;
+  padding: 32px 24px;
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-soft);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  text-align: center;
+}
+
+.kitty-button {
+  position: relative;
+  z-index: 3;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  outline: none;
+  pointer-events: auto;
+  animation: kittyFloat 3.2s ease-in-out infinite;
+  transition: transform 0.22s ease;
+}
+
+.kitty-button:hover,
+.kitty-button:focus-visible {
+  transform: scale(1.05);
+}
+
+.kitty-button:active,
+.kitty-button.is-burst {
+  transform: scale(0.94);
+}
+
+.kitty-svg {
+  width: clamp(210px, 52vw, 310px);
+  height: auto;
+  filter: drop-shadow(0 14px 24px rgba(201, 61, 120, 0.2));
+}
+
+.intro-text {
+  margin: 0;
+  font-size: clamp(1.05rem, 3.2vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--accent-pink-dark);
+}
+
+@keyframes kittyFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

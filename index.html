@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>El jardín de mi papita amada 🐺🌷</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/intro.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <section id="intro-screen" class="intro-screen" aria-label="Pantalla de bienvenida">
+    <div class="intro-card">
+      <button
+        id="kitty-trigger"
+        class="kitty-button"
+        type="button"
+        aria-label="Toca a Hello Kitty para comenzar nuestra aventura"
+      >
+        <svg class="kitty-svg" viewBox="0 0 320 280" role="img" aria-hidden="true">
+          <ellipse cx="88" cy="78" rx="34" ry="52" transform="rotate(-18 88 78)" fill="#ffffff" stroke="#d98aa8" stroke-width="5" />
+          <ellipse cx="232" cy="78" rx="34" ry="52" transform="rotate(18 232 78)" fill="#ffffff" stroke="#d98aa8" stroke-width="5" />
+          <ellipse cx="89" cy="82" rx="18" ry="30" transform="rotate(-18 89 82)" fill="#ffd1e3" />
+          <ellipse cx="231" cy="82" rx="18" ry="30" transform="rotate(18 231 82)" fill="#ffd1e3" />
+          <ellipse cx="160" cy="158" rx="116" ry="88" fill="#ffffff" stroke="#d98aa8" stroke-width="5" />
+          <g transform="translate(222, 92) rotate(12)">
+            <circle cx="0" cy="0" r="16" fill="#ff5d9e" stroke="#b83b6f" stroke-width="4" />
+            <ellipse cx="-32" cy="-6" rx="26" ry="20" fill="#ff85b5" stroke="#b83b6f" stroke-width="4" />
+            <ellipse cx="32" cy="-6" rx="26" ry="20" fill="#ff85b5" stroke="#b83b6f" stroke-width="4" />
+          </g>
+          <ellipse cx="114" cy="166" rx="10" ry="15" fill="#3a2832" />
+          <ellipse cx="206" cy="166" rx="10" ry="15" fill="#3a2832" />
+          <ellipse cx="160" cy="184" rx="13" ry="9" fill="#ffb347" stroke="#b87a24" stroke-width="3" />
+          <g stroke="#3a2832" stroke-width="5" stroke-linecap="round">
+            <line x1="42" y1="152" x2="80" y2="158" />
+            <line x1="38" y1="176" x2="78" y2="176" />
+            <line x1="48" y1="200" x2="84" y2="192" />
+            <line x1="278" y1="152" x2="240" y2="158" />
+            <line x1="282" y1="176" x2="242" y2="176" />
+            <line x1="272" y1="200" x2="236" y2="192" />
+          </g>
+        </svg>
+      </button>
+
+      <p class="intro-text">
+        Toca a Hello Kitty para comenzar nuestra aventura, papita hermosa ❤️
+      </p>
+    </div>
+  </section>
+
+  <main id="game-container" class="game-container is-hidden" aria-hidden="true">
+    <canvas id="game-canvas"></canvas>
+    <div id="hud-root" class="hud-root"></div>
+    <div id="modal-root" class="modal-root"></div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script>
+    window.addEventListener("error", (ev) => {
+      const hud = document.getElementById("hud-root");
+      if (hud) {
+        hud.innerHTML = `<div class="preview-banner">Error al cargar JS: ${ev.message || "revisa main.js"}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

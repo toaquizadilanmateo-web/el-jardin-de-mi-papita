@@ -1,0 +1,17 @@
+@media (max-width: 600px) {
+  .intro-card {
+    padding: 24px 16px;
+    gap: 16px;
+  }
+
+  .intro-text {
+    font-size: 1.05rem;
+  }
+
+  .preview-banner {
+    font-size: 0.82rem;
+    max-width: 92vw;
+    white-space: normal;
+    text-align: center;
+  }
+}
