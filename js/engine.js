@@ -43,7 +43,19 @@ export class GardenEngine {
     this.canvas.width = Math.floor(this.width * dpr);
     this.canvas.height = Math.floor(this.height * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    this.camera.zoom = this.width < 600 ? 0.85 : 1;
+
+    const isPortraitMobile = this.width < 600;
+    const metrics = getTileMetrics(this.width);
+    const boardWidth = (this.cols + this.rows) * metrics.tileWidth * 0.5;
+    const boardHeight = (this.cols + this.rows) * metrics.tileHeight * 0.5 + metrics.tileHeight * 0.8;
+
+    const availW = this.width * (isPortraitMobile ? 0.94 : 0.88);
+    const availH = this.height * (isPortraitMobile ? 0.58 : 0.74);
+    const fitZoom = Math.min(availW / boardWidth, availH / boardHeight, 1);
+
+    this.camera.zoom = Math.max(0.56, fitZoom);
+    this.camera.x = 0;
+    this.camera.y = isPortraitMobile ? 16 : 0;
   }
 
   getZoneColor(gx, gy) {
@@ -170,7 +182,7 @@ export class GardenEngine {
     ctx.ellipse(0, 1, rx * 0.74, ry * 0.74, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    const ripple = ((this.time * 0.65) % 1);
+    const ripple = (this.time * 0.65) % 1;
     ctx.strokeStyle = `rgba(255, 255, 255, ${0.85 * (1 - ripple)})`;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -184,7 +196,7 @@ export class GardenEngine {
     ctx.fill();
 
     for (let i = 0; i < 3; i++) {
-      const dropT = ((this.time * 1.8 + i * 0.33) % 1);
+      const dropT = (this.time * 1.8 + i * 0.33) % 1;
       const dx = (i - 1) * 9 * dropT;
       const dy = -26 - Math.sin(dropT * Math.PI) * 14 + dropT * 18;
       ctx.fillStyle = "#dff6ff";
@@ -249,6 +261,15 @@ export class GardenEngine {
     this.time += dt;
     const vec = this.input ? this.input.getVector() : { dx: 0, dy: 0 };
     this.wolf.update(dt, vec, this.cols, this.rows);
+
+    if (!Number.isFinite(this.wolf.gx) || !Number.isFinite(this.wolf.gy)) {
+      this.wolf.gx = 5;
+      this.wolf.gy = 5;
+    } else {
+      this.wolf.gx = Math.max(0.15, Math.min(this.cols - 1.15, this.wolf.gx));
+      this.wolf.gy = Math.max(0.15, Math.min(this.rows - 1.15, this.wolf.gy));
+    }
+
     this.nearFlower = this.garden ? this.garden.getNearestFlower(this.wolf.gx, this.wolf.gy) : null;
   }
 
@@ -265,7 +286,7 @@ export class GardenEngine {
 
     const metrics = getTileMetrics(this.width);
     const originX = this.width * 0.5 + this.camera.x;
-    const originY = this.height * 0.24 + this.camera.y;
+    const originY = this.height * (this.width < 600 ? 0.31 : 0.24) + this.camera.y;
     this.lastScreenMetrics = { metrics, originX, originY };
 
     ctx.save();
@@ -323,7 +344,15 @@ export class GardenEngine {
     const wolfPos = gridToIso(this.wolf.gx, this.wolf.gy, metrics, originX, originY);
     drawables.push({
       depth: this.wolf.gx + this.wolf.gy,
-      draw: () => this.wolf.draw(ctx, wolfPos.x, wolfPos.y, metrics.tileWidth)
+      draw: () => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(wolfPos.x, wolfPos.y + 4, metrics.tileWidth * 0.24, metrics.tileWidth * 0.12, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.fill();
+        this.wolf.draw(ctx, wolfPos.x, wolfPos.y, metrics.tileWidth);
+        ctx.restore();
+      }
     });
 
     drawables.sort((a, b) => a.depth - b.depth);
